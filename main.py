@@ -1,5 +1,5 @@
 import validator
-
+import utils
 
 with open("students.txt","r") as f:
    for x in f:
@@ -9,10 +9,12 @@ with open("students.txt","r") as f:
         if validator.datavalid(data) == True:
             name = data[0]
            
-            if validator.namevalid(name) == True :
-                print(name)
-                print("hi")
-                
+            if validator.namevalid(name) == True:
+                boolean,marks_list = validator.marksvalid(data)
+                if boolean == True :
+                   average,max_marks,min_marks = utils.calculations(marks_list)
+                   
+                 
                 
         
                 
